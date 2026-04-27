@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ольга Кудашова · Стратегический дашборд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--bg-card:#fff;--bg-soft:#f3efe8;--bg-highlight:#fdf6e8;--ink-1:#1a1a1a;--ink-2:#3d3a36;--ink-3:#6b665f;--ink-4:#9b968e;--accent:#8b6f3e;--accent-soft:#c8a970;--accent-bg:#f4ebd6;--green:#5a7a5e;--green-bg:#e8efe9;--wine:#9b3d4a;--wine-bg:#f5e4e6;--rule:#e8e2d5;--shadow:0 1px 3px rgba(26,26,26,.04),0 2px 12px rgba(26,26,26,.04)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink-2);font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-soft);color:var(--ink-1)}
+.header{padding:56px 48px 36px;border-bottom:1px solid var(--rule);background:var(--bg-card)}
+.kicker{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px}
+.title{font-family:'Lora',serif;font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.1;color:var(--ink-1);letter-spacing:-.02em;margin-bottom:14px}
+.subtitle{font-size:17px;color:var(--ink-3);max-width:760px;line-height:1.55}
+.nav{display:flex;flex-wrap:wrap;padding:0 48px;border-bottom:1px solid var(--rule);background:var(--bg-card);position:sticky;top:0;z-index:10;box-shadow:0 1px 0 var(--rule)}
+.nav-item{padding:18px 24px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:500;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s ease;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.nav-item:hover{color:var(--ink-1)}
+.nav-item.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.nav-item .num{display:inline-block;margin-right:8px;font-size:12px;color:var(--ink-4);font-weight:500}
+.nav-item.active .num{color:var(--accent)}
+.tab-content{padding:56px 48px 120px;max-width:1240px;margin:0 auto;display:none;animation:fadeIn .4s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.section-label{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+h1.tab-title{font-family:'Lora',serif;font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.1;color:var(--ink-1);margin-bottom:16px;letter-spacing:-.02em}
+.tab-intro{font-size:17px;color:var(--ink-3);max-width:780px;line-height:1.55;margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--rule)}
+h2{font-family:'Lora',serif;font-weight:600;font-size:28px;line-height:1.2;color:var(--ink-1);margin:52px 0 20px;letter-spacing:-.01em}
+h2:first-child{margin-top:0}
+h2 .numeral{display:inline-block;font-family:'Manrope',sans-serif;font-size:14px;color:var(--accent);margin-right:12px;font-weight:600;letter-spacing:.1em;vertical-align:middle}
+h3{font-family:'Lora',serif;font-weight:600;font-size:21px;color:var(--ink-1);margin:28px 0 12px}
+h4{font-family:'Manrope',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:22px 0 10px}
+p{margin-bottom:12px;color:var(--ink-2)}
+strong{color:var(--ink-1);font-weight:600}
+ul,ol{margin:12px 0 20px 0;padding-left:22px}
+li{margin-bottom:7px;color:var(--ink-2);line-height:1.6}
+ul li::marker{color:var(--accent-soft)}
+.card{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;padding:28px 32px;margin:18px 0;position:relative;box-shadow:var(--shadow)}
+.card.featured{background:linear-gradient(180deg,var(--accent-bg) 0%,var(--bg-card) 100%);border-color:var(--accent-soft)}
+.card.featured::before{content:'★ ВЫБРАННЫЙ ВАРИАНТ';position:absolute;top:-10px;left:24px;background:var(--accent);color:#fff;padding:3px 12px;font-size:10px;letter-spacing:.2em;border-radius:3px;font-weight:600}
+.card.warn{background:var(--wine-bg);border-color:#e8c6cb}
+.card.warn h4{color:var(--wine)}
+.card.note{background:var(--green-bg);border-color:#c7d6c9}
+.card.note h4{color:var(--green)}
+.card h3{margin-top:0}
+.product{background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;padding:32px 36px;margin-bottom:20px;box-shadow:var(--shadow)}
+.product.deferred{background:var(--bg-soft);border-style:dashed}
+.product-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.product-name{font-family:'Lora',serif;font-size:26px;color:var(--ink-1);font-weight:600;letter-spacing:-.01em}
+.product-meta{display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;letter-spacing:.08em;font-weight:600;padding:5px 11px;border-radius:4px;background:var(--bg-soft);color:var(--ink-2)}
+.tag.gold{background:var(--accent-bg);color:var(--accent)}
+.tag.wine{background:var(--wine-bg);color:var(--wine)}
+.tag.green{background:var(--green-bg);color:var(--green)}
+.product-row{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:13px 0;border-bottom:1px solid var(--bg-soft);align-items:start}
+.product-row:last-child{border-bottom:none;padding-bottom:0}
+.product-row-label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-4);font-weight:600;padding-top:2px}
+.product-row-content{color:var(--ink-2);line-height:1.6}
+.olga-says{background:var(--bg-card);border-left:3px solid var(--accent);padding:18px 24px;margin:20px 0;border-radius:0 6px 6px 0;box-shadow:var(--shadow)}
+.olga-says::before{content:'ИЗ СЛОВ ОЛЬГИ';display:block;font-size:10px;letter-spacing:.25em;color:var(--accent);font-weight:700;margin-bottom:10px}
+.olga-says p{font-family:'Lora',serif;font-size:17px;line-height:1.5;color:var(--ink-1);margin:0}
+.problem-table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:14px;background:var(--bg-card);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+.problem-table th{text-align:left;padding:13px 16px;background:var(--bg-soft);border-bottom:1px solid var(--rule);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.problem-table td{padding:13px 16px;border-bottom:1px solid var(--bg-soft);vertical-align:top;color:var(--ink-2)}
+.problem-table tr:last-child td{border-bottom:none}
+.problem-table td:first-child{color:var(--ink-1);font-weight:500;width:38%}
+.problem-table td:last-child{color:var(--accent);font-size:13px;font-weight:500}
+.problem-table tr:hover td{background:var(--bg-highlight)}
+.highlights{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px;margin:28px 0}
+.hl{aspect-ratio:1;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-size:14px;font-weight:600;color:#fff;line-height:1.3;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 4px 12px rgba(26,26,26,.15)}
+.hl:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(26,26,26,.2)}
+.funnel-option{background:var(--bg-card);border:1px solid var(--rule);border-radius:10px;padding:32px 36px;margin:20px 0;position:relative;box-shadow:var(--shadow)}
+.funnel-option.recommended{border-color:var(--accent);border-width:2px;background:linear-gradient(180deg,var(--accent-bg) 0%,var(--bg-card) 100%)}
+.funnel-option.recommended::after{content:'РЕКОМЕНДУЮ';position:absolute;top:-11px;right:24px;background:var(--accent);color:#fff;padding:4px 14px;font-size:10px;letter-spacing:.2em;font-weight:700;border-radius:4px}
+.funnel-step{display:flex;align-items:flex-start;gap:16px;padding:11px 0;font-size:14px;color:var(--ink-2)}
+.funnel-step-num{font-size:13px;font-weight:700;color:#fff;background:var(--accent);line-height:1;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.shapka-box{background:var(--bg-card);border:1px solid var(--rule);border-radius:8px;padding:22px 26px;margin:14px 0;font-size:14px;line-height:1.7;color:var(--ink-2);position:relative;box-shadow:var(--shadow)}
+.shapka-box.selected{border:2px solid var(--accent);background:linear-gradient(180deg,var(--accent-bg) 0%,var(--bg-card) 100%)}
+.shapka-box.selected::before{content:'★ ВЫБРАНО';position:absolute;top:-10px;left:24px;background:var(--accent);color:#fff;padding:3px 12px;font-size:10px;letter-spacing:.2em;font-weight:600;border-radius:3px}
+.shapka-box .bio-name{color:var(--ink-1);font-weight:700;font-size:15px}
+.shapka-caption{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-4);font-weight:600;margin-bottom:10px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin:20px 0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:20px 0}
+.idea-list{list-style:none;padding:0;margin:20px 0;counter-reset:idea}
+.idea-list li{counter-increment:idea;padding:16px 0 16px 56px;border-bottom:1px solid var(--rule);position:relative;font-size:16px;color:var(--ink-1);font-weight:500;line-height:1.45}
+.idea-list li::before{content:counter(idea,decimal-leading-zero);position:absolute;left:0;top:18px;color:var(--accent);font-size:14px;font-weight:700}
+code{background:var(--bg-soft);padding:2px 8px;border-radius:4px;color:var(--accent);font-family:'SF Mono','Monaco','Menlo',monospace;font-size:.92em;font-weight:500}
+.divider{text-align:center;margin:64px 0;color:var(--accent-soft);font-size:14px;letter-spacing:.8em}
+.highlight{background:linear-gradient(180deg,transparent 60%,var(--accent-bg) 60%);padding:0 2px}
+@media(max-width:768px){.header,.nav,.tab-content{padding-left:24px;padding-right:24px}.nav-item{padding:14px 12px;font-size:13px}.product-row{grid-template-columns:1fr;gap:4px}.product-row-label{padding-top:0}.problem-table{font-size:13px}.problem-table th,.problem-table td{padding:10px 10px}}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="kicker">Стратегический дашборд · Инстаграм</div>
+<h1 class="title">Ольга Кудашова</h1>
+<div class="subtitle">Энергопрактик · Интегральный терапевт · Предприниматель. Полная карта упаковки, продуктов и смыслов для построения личного бренда.</div>
+</div>
+<nav class="nav">
+<button class="nav-item active" data-tab="products"><span class="num">I</span>Продукты</button>
+<button class="nav-item" data-tab="funnel"><span class="num">II</span>Воронка</button>
+<button class="nav-item" data-tab="packaging"><span class="num">III</span>Упаковка</button>
+<button class="nav-item" data-tab="audience"><span class="num">IV</span>Целевая аудитория</button>
+<button class="nav-item" data-tab="content"><span class="num">V</span>Контент</button>
+<button class="nav-item" data-tab="positioning"><span class="num">VI</span>Позиционирование</button>
+</nav>
+<div class="tab-content active" id="products">
+<div class="section-label">Вкладка I</div>
+<h1 class="tab-title">Продуктовая линейка</h1>
+<p class="tab-intro">Линейка выстроена вокруг календаря энергий — стихий, солнцестояний и сезонных окон. Сочетает глубокие трансформационные курсы, сезонные практикумы и постоянные бизнес-форматы. Ниже — полная карта с датами, смыслами и содержанием.</p>
+
+<h2><span class="numeral">01</span>Родовой практикум</h2>
+<div class="product">
+<div class="product-header"><div class="product-name">Родовой практикум</div><div class="product-meta"><span class="tag gold">МАЙ · 10.05</span><span class="tag">15 000 ₽</span><span class="tag">2 недели</span></div></div>
+<div class="product-row"><div class="product-row-label">Периодичность</div><div class="product-row-content">Два раза в год — в мае и в ноябре. Это окна, когда стихия земли и кармическая проверка дают максимальный эффект работы с родовой системой.</div></div>
+<div class="product-row"><div class="product-row-label">Почему май</div><div class="product-row-content">Включается энергия земли — фундаментальная сила, воплощающая плотность, корни и родовые сценарии. Активируются положительные программы, забирается буст энергии и установок.</div></div>
+<div class="product-row"><div class="product-row-label">Почему ноябрь</div><div class="product-row-content">Энергия для очищения — время убрать ненужные программы, установки. Совпадает с кармической проверкой — работа идёт особенно эффективно.</div></div>
+<div class="product-row"><div class="product-row-label">Что даёт</div><div class="product-row-content">Работа с генетикой (когда бабушка беременна мамой, у внучки закладывается весь цикл от первой овуляции до климакса). Освобождение от чужих паттернов — бабушкиных, прабабушкиных. Исцеление деструктивных программ в отношениях, здоровье, деньгах, реализации. Каждое следующее поколение живёт лучше.</div></div>
+<div class="product-row"><div class="product-row-label">Почему важно</div><div class="product-row-content">Роду выгодно, чтобы каждое следующее поколение делало прорыв. Страхи, установки, паттерны — именно они мешают расти. Родовые «проклятия» и истории с «потомственными ведьмами» опасны, потому что непонятно, что оттуда возьмёшь.</div></div>
+<div class="product-row"><div class="product-row-label">Ключевой месседж</div><div class="product-row-content">История с родом — это <span class="highlight">отцепиться от лишнего и жить свою взрослую жизнь</span>.</div></div>
+<div class="product-row"><div class="product-row-label">Следующий запуск</div><div class="product-row-content"><strong>Ноябрь 2026</strong></div></div>
+</div>
+
+<h2><span class="numeral">02</span>Курс «Тени»</h2>
+<div class="product">
+<div class="product-header"><div class="product-name">Курс «Тени»</div><div class="product-meta"><span class="tag gold">ИЮНЬ/ИЮЛЬ</span><span class="tag wine">1 СТЕПЕНЬ ИЗ 3</span><span class="tag">7 недель</span></div></div>
+<div class="product-row"><div class="product-row-label">Что это</div><div class="product-row-content">Флагманский курс — фундаментальная перепрошивка всех сфер: здоровье, отношения, реализация, деньги. Сейчас пересобираешь продукт: делишь на три части, отстройка по семи неделям (а не весь год), максимально плотная работа без переносов практики.</div></div>
+<div class="product-row"><div class="product-row-label">Статус</div><div class="product-row-content">Это <strong>первая степень</strong>. Всего будет три. Первая — работа только с собой, <span class="highlight">не предназначена для работы с другими людьми</span>.</div></div>
+<div class="product-row"><div class="product-row-label">Что внутри</div><div class="product-row-content">Достройка по стихиям и временам года. Работа с эгрегорами. Активные теневые аспекты. Архангелы, Ангелы, Предстоятели. Работа с первой женщиной и первым мужчиной. Работа с параллельными вселенными и всеми воплощениями (все входят в тело). Встреча с наставником души. Целительство себя и семьи. Чистка себя, семьи, пространства.</div></div>
+<div class="product-row"><div class="product-row-label">Формат</div><div class="product-row-content">Личные сессии. Работа с психологом. Очень глубокая перепрошивка. <span class="highlight">После становишься сверхчеловек.</span></div></div><div class="product-row"><div class="product-row-label">Философия курса</div><div class="product-row-content">Внутри человека живёт много субличностей. Задача — научить их дружить между собой. За счёт этого получается большой эффект «здесь и сейчас».</div></div>
+<div class="product-row"><div class="product-row-label">Кейс</div><div class="product-row-content">Курс стоил 45 000 ₽. Участнице после первой практики выплатили в 10 раз больше, чем стоимость курса. <span class="highlight">Молниеносно что-то происходит — главное работать.</span></div></div>
+</div>
+
+<h2><span class="numeral">03</span>Практикум на День солнцестояния</h2>
+<div class="product">
+<div class="product-header"><div class="product-name">Практикум на солнцестояние</div><div class="product-meta"><span class="tag gold">21 ИЮНЯ</span><span class="tag">1 неделя · 3–4 эфира</span></div></div>
+<div class="product-row"><div class="product-row-label">Суть</div><div class="product-row-content">В дни солнцестояния можно взять энергию огня и круто простроить. Огонь — это реализация. В эти дни можно сделать мощный рывок, запитаться энергией биоценоза и жизни.</div></div>
+<div class="product-row"><div class="product-row-label">Четыре окна года</div><div class="product-row-content"><strong>Март</strong> — воздух (волшебство) + огонь (реализация) + вода (во все дыры зайдёт) + запитка энергиями.<br><strong>Июнь</strong> — супермощно: воздух + огонь + вода + земля (фундамент) + запитка энергиями.<br><strong>Сентябрь</strong> — перестройка.<br><strong>Декабрь</strong> — запуск через воздух, пока система не видит. Работа с кармой.</div></div>
+<div class="product-row"><div class="product-row-label">Для чего</div><div class="product-row-content">Реализация своей мечты. Простроить точку Б. Запитаться энергией жизни. Биоценоз. Работа с теневыми аспектами. <span class="highlight">Отстройка себя по клеточкам.</span></div></div>
+</div>
+
+<h2><span class="numeral">04</span>Мужской продукт</h2>
+<div class="product">
+<div class="product-header"><div class="product-name">Продолжение мужского продукта</div><div class="product-meta"><span class="tag gold">ИЮНЬ</span><span class="tag">Добрать 5 человек</span></div></div>
+<div class="product-row"><div class="product-row-label">Статус</div><div class="product-row-content">Текущий продукт для мужчин заканчивается в мае. Участники просят продолжение. Готова продлить — нужно добрать минимум 5 человек.</div></div>
+<div class="product-row"><div class="product-row-label">Запуск</div><div class="product-row-content">Начало июня или 15 июня.</div></div>
+</div>
+
+<h2><span class="numeral">05</span>Групповое наставничество для предпринимателей</h2>
+<div class="product deferred">
+<div class="product-header"><div class="product-name">Наставничество для бизнеса</div><div class="product-meta"><span class="tag wine">ОЛЬГА ОТЛОЖИЛА ЗАПУСК</span><span class="tag green">ИДЕЯ СОХРАНЕНА</span></div></div>
+<div class="product-row"><div class="product-row-label">Пометка от меня</div><div class="product-row-content"><strong>Запуск пока отложен</strong>, но идея хорошая — обязательно сохраняем в линейке. <span class="highlight">Моя рекомендация — не делить по тарифам.</span> Это принципиально: предприниматели покупают за ценность комьюнити, а многоуровневость размывает позиционирование.</div></div>
+<div class="product-row"><div class="product-row-label">Суть</div><div class="product-row-content">Бизнес-комьюнити для взрослых предпринимателей. Разборы кейсов, живое взаимодействие, поиск точек роста. Кризис — это не тупик, а возможность для роста.</div></div>
+<div class="product-row"><div class="product-row-label">Ключевой месседж</div><div class="product-row-content"><span class="highlight">Пространство для тех, кто готов брать на себя ответственность, искать решения и развиваться, несмотря на внешние обстоятельства.</span></div></div>
+<div class="product-row"><div class="product-row-label">Почему это сильный продукт</div><div class="product-row-content">Уникальность через предпринимательский опыт (сеть массажных салонов) — главное отличие от большинства эзотериков рынка. Это мост к рациональной, мужской, предпринимательской аудитории.</div></div>
+</div>
+
+<h2>Календарь ближайших запусков</h2>
+<div class="card">
+<ul>
+<li><strong>Май 2026</strong> — Родовой практикум (старт 10.05, 2 недели, 15 000 ₽). Завершение текущего мужского продукта.</li>
+<li><strong>Июнь 2026</strong> — Курс «Тени» (7 недель, флагман). Практикум на солнцестояние 21 июня. Добор 5 человек в мужской продукт.</li>
+<li><strong>Июль 2026</strong> — Альтернативное окно для «Теней», если сдвинется.</li>
+<li><strong>Сентябрь 2026</strong> — Практикум на осеннее равноденствие.</li>
+<li><strong>Ноябрь 2026</strong> — Повторный родовой практикум.</li>
+<li><strong>Декабрь 2026</strong> — Практикум на зимнее солнцестояние (работа с кармой).</li>
+</ul>
+</div>
+</div>
+<div class="tab-content" id="funnel">
+<div class="section-label">Вкладка II</div>
+<h1 class="tab-title">Воронка</h1>
+<p class="tab-intro">Два варианта воронки, которые закрывают задачи сбора базы и догрева аудитории. Основная цель — превращать каждое касание в осмысленный следующий шаг, а не терять людей после просмотра контента.</p>
+
+<h2>Два варианта воронки</h2>
+
+<div class="funnel-option recommended">
+<h3 style="margin-top:0;">Вариант 1 · Через бот</h3>
+<p><strong>Рекомендую как основной.</strong> Большой плюс — сбор данных и напоминания о продукте, когда это необходимо.</p>
+<h4>Путь пользователя</h4>
+<div class="funnel-step"><span class="funnel-step-num">1</span><div>Клик в шапке профиля / хайлайте / закрепе / Reels → переход в бот</div></div>
+<div class="funnel-step"><span class="funnel-step-num">2</span><div>Приветствие в боте + выбор интересующей темы: Род / Тени / Здоровье / Деньги / Отношения / Мужское / Бизнес</div></div>
+<div class="funnel-step"><span class="funnel-step-num">3</span><div>Бот собирает имя, контакт, запрос, проблему в моменте</div></div>
+<div class="funnel-step"><span class="funnel-step-num">4</span><div>Человек попадает в соответствующий сегмент базы</div></div>
+<div class="funnel-step"><span class="funnel-step-num">5</span><div>Автоматические напоминания о запусках, эфирах, практикумах</div></div>
+<div class="funnel-step"><span class="funnel-step-num">6</span><div>Прогрев и догрев холодной базы перед запусками</div></div>
+<h4>Что даёт</h4>
+<ul>
+<li>Сегментация аудитории по интересам</li>
+<li>Напоминания о запусках без потери охвата</li>
+<li>База контактов, которая остаётся с тобой навсегда</li>
+<li>Возможность запускать точечные рассылки под каждый продукт</li>
+</ul>
+</div>
+
+<div class="funnel-option">
+<h3 style="margin-top:0;">Вариант 2 · Напрямую на канал</h3>
+<p>Без сбора данных, но с охватом. Работает как органический прогрев.</p>
+<h4>Путь пользователя</h4>
+<div class="funnel-step"><span class="funnel-step-num">1</span><div>Клик → твой Telegram-канал</div></div>
+<div class="funnel-step"><span class="funnel-step-num">2</span><div>Подписка на канал</div></div>
+<div class="funnel-step"><span class="funnel-step-num">3</span><div>Чтение глубокого контента — подкасты, посты, эфиры</div></div>
+<div class="funnel-step"><span class="funnel-step-num">4</span><div>Органический прогрев до готовности купить</div></div>
+<h4>Когда использовать</h4>
+<ul>
+<li>Для новичков, которые пока не готовы к сбору данных</li>
+<li>Для контентных касаний, где важен охват, а не конверсия</li>
+<li>Как дополнение к боту (не замена)</li>
+</ul>
+</div>
+
+<h2>Обязательные элементы на странице</h2>
+<div class="card featured">
+<ul>
+<li><strong>Ссылка в шапке</strong> — на бот / линктри со всеми продуктами и предзаписями</li>
+<li><strong>Анкета предзаписи</strong> — на КАЖДЫЙ активный продукт</li>
+<li><strong>Каждый хайлайт</strong> заканчивается призывом → ведёт на предзапись / бот / канал</li>
+<li><strong>Закреп в ленте</strong> — якорный пост про «кто я и как с вами работаю»</li>
+</ul>
+</div>
+
+<div class="card warn">
+<h3>Критически важно</h3>
+<p>Даже на хайлайтах должна быть анкета предзаписи. Это принципиальный момент: <strong>каждое касание должно вести в конкретное следующее действие</strong>, иначе аудитория просто смотрит контент и уходит.</p>
+</div>
+</div>
+<div class="tab-content" id="packaging">
+<div class="section-label">Вкладка III</div>
+<h1 class="tab-title">Упаковка профиля</h1>
+<p class="tab-intro">Ник, шапка, хайлайты, закрепы — всё, что встречает человека на странице в первые три секунды. Каждый элемент должен работать на позиционирование и вести в следующее касание.</p>
+
+<h2><span class="numeral">01</span>Ник</h2>
+<h3>Почему не подходит текущий ник <code>thesorceress.olga</code></h3>
+
+<div class="card warn">
+<h4>Шесть причин сменить</h4>
+<ul>
+<li><strong>Язык.</strong> Ник на английском, аудитория русскоговорящая. Для русского уха сложно прочитать, запомнить, передать голосом. Барьер для сарафана — подруга скажет «Ольга-волшебница», а не «зе-сорсерес-олга».</li>
+<li><strong>Написание.</strong> Длинно, с точкой, сочетание согласных «thes» — тяжело на слух. Попробуйте продиктовать по телефону — всё сразу понятно.</li>
+<li><strong>Эстетика не та.</strong> «Sorceress» — западная вселенная. А ты работаешь с родовой темой, с астропсихологией, со стихиями — глубокая корневая история. Ник из другой вселенной.</li>
+<li><strong>Позиционирование сужается.</strong> «Sorceress» = чародейка / ведьма. Но ты сама говоришь: «В мире не существует ни одной потомственной ведьмы» — и что ты НЕ целитель, а энерготерапевт. Ник рекламирует ту роль, от которой ты себя отстраиваешь.</li>
+<li><strong>Ассоциативный шлейф.</strong> «Ведьма / колдунья» в русском поле — это гадалки, привороты, эзотерика низкого жанра. Отпугивает предпринимателей и мужчин — а они нужны для бизнес-продукта и мужского.</li>
+<li><strong>Поиск.</strong> Когда человек тебя ищет — он ищет по имени, не по ассоциации. Имя — главный поисковый ключ личного бренда.</li>
+</ul>
+</div>
+
+<h3>Рекомендуемый ник</h3>
+
+<div class="card featured">
+<h3 style="margin-top:10px;"><code style="font-size:22px;padding:6px 14px;">olga.kudashova</code></h3>
+<p style="margin-top:14px;"><strong>Почему:</strong></p>
+<ul>
+<li>Личный бренд строится на имени — главном активе</li>
+<li>Запоминается с первого раза, легко продиктовать</li>
+<li>Никаких противоречий с позиционированием</li>
+<li>Работает на все сегменты: эзотерики, предприниматели, мужчины</li>
+<li>Масштабируется под любой новый продукт или разворот</li>
+<li>Нет привязки к роли «ведьмы», от которой ты себя отстраиваешь</li>
+</ul>
+</div>
+
+<h4>Альтернативные варианты написания</h4>
+<div class="grid-3">
+<div class="card"><h3 style="margin-top:0;"><code>olga.kudashova</code></h3><p style="font-size:14px;">Лаконично, точка даёт визуальный ритм, чуть премиальнее. <strong>Основной выбор.</strong></p></div>
+<div class="card"><h3 style="margin-top:0;"><code>olga_kudashova</code></h3><p style="font-size:14px;">Классика, привычно для русского глаза. Хороший вариант, если точка занята.</p></div>
+<div class="card"><h3 style="margin-top:0;"><code>kudashova.olga</code></h3><p style="font-size:14px;">Фамилия вперёд — позиционирует как эксперта, а не «Олю». Чуть строже.</p></div>
+</div>
+
+<h2><span class="numeral">02</span>Шапка профиля</h2>
+<p>Шапка должна за 3 секунды дать ответ на три вопроса: <strong>кто ты</strong> (позиционирование), <strong>что ты даёшь</strong> (результат), <strong>как ты это делаешь</strong> (уникальность).</p>
+
+<h3>Имя в шапке (поле Name в Инстаграме)</h3>
+<div class="card note">
+<p>Это поле индексируется в поиске — туда тоже идёт позиционирование:</p>
+<ul>
+<li><strong>Ольга Кудашова · Энергопрактик</strong></li>
+<li><strong>Ольга Кудашова · Интегральный терапевт</strong></li>
+<li><strong>Ольга · Род · Тени · Реализация</strong></li>
+</ul>
+</div>
+
+<h3>Выбранный вариант Bio</h3>
+<div class="shapka-box selected">
+<span class="bio-name">Ольга Кудашова · энергопрактик</span><br>
+<strong>Род · Тени · Реализация</strong><br><br>
+Работаю там, где медицина и психология<br>разводят руками<br><br>
+Экологично для тебя и твоей семьи<br><br>
+↓ Путь начинается здесь
+</div>
+
+<h3>Альтернативные варианты (на выбор)</h3>
+
+<div class="shapka-box">
+<div class="shapka-caption">Вариант A · Экспертный, системный</div>
+Интегральный терапевт, энергопрактик<br>
+Работаю с человеком как со сферой: душа, дух, тело, сознание<br>
+Род · Тени · Реализация · Здоровье<br>
+🔮 Предприниматель. Не целитель — энерготерапевт<br>
+↓ Запись и продукты
+</div>
+
+<div class="shapka-box">
+<div class="shapka-caption">Вариант B · Сильный, про результат</div>
+Возвращаю людей к себе<br>
+Работаю с родом, тенями, телом и душой одновременно<br>
+Интегральная терапия — зрю в корень, не лечу симптомы<br>
+🌑 Светлое и тёмное · ⚡ Энергия · 🧬 Род<br>
+↓ Практикумы и консультации
+</div>
+
+<div class="shapka-box">
+<div class="shapka-caption">Вариант C · Мистический, магнетический</div>
+Между мирами — про то, что нельзя у психолога<br>
+Интегральный терапевт · Энергопрактик<br>
+Род, тени, карма, стихии, реализация<br>
+Не ведьма. Не целитель. Проводник.<br>
+↓ Путь начинается здесь
+</div>
+
+<div class="shapka-box">
+<div class="shapka-caption">Вариант D · Про миссию и метод</div>
+Собираю человека обратно в себя<br>
+Голова, тело, душа — чтобы перестали рвать на части<br>
+Интегральный терапевт<br>
+↓ Продукты, записи, канал
+</div>
+
+<h2><span class="numeral">03</span>Хайлайты</h2>
+<p>Каждый хайлайт — круг с названием внутри (как вариант). <strong>Каждый хайлайт ведёт на анкету предзаписи или касание с продуктом</strong> — это обязательное условие.</p>
+
+<div class="highlights">
+<div class="hl">Кейсы</div>
+<div class="hl">Ведьма?<br>Маг?<br>Энергопрактик?</div>
+<div class="hl">Род</div>
+<div class="hl">Тень</div>
+<div class="hl">Реализация</div>
+<div class="hl">Здоровье</div>
+<div class="hl">Отношения</div>
+<div class="hl">Деньги</div>
+<div class="hl">Долги</div>
+<div class="hl">Светлый<br>или<br>тёмный</div>
+<div class="hl">Бизнесу</div>
+</div>
+
+<h3>Что в каждом хайлайте</h3>
+<table class="problem-table">
+<thead><tr><th>Хайлайт</th><th>О чём</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>Кейсы</td><td>Результаты работы с клиентами. До/после. Отзывы. Аудио благодарности.</td><td>Анкета консультации</td></tr>
+<tr><td>Ведьма? Маг? Энергопрактик?</td><td>Уникальность метода. 4 (5) уровней работы. Отличие от целителей. Интегральный подход.</td><td>Консультация / канал</td></tr>
+<tr><td>Род</td><td>Как деструктив передаётся. Примеры проблем. Что можно взять хорошее, убрать плохое. Чем опасно не работать с родом. Анонс практикума.</td><td>Предзапись на родовой практикум</td></tr>
+<tr><td>Тень</td><td>Теневые аспекты. Субличности. Почему они рулят жизнью. Анонс курса «Тени».</td><td>Предзапись на курс «Тени»</td></tr>
+<tr><td>Реализация</td><td>Почему не получается раскрыть потенциал. Родовой саботаж. Энергетический потолок.</td><td>Консультация / продукт</td></tr>
+<tr><td>Здоровье</td><td>Психосоматика. Энергетические причины болезней. Работа через тело.</td><td>Консультация</td></tr>
+<tr><td>Отношения</td><td>Родовые и энергетические причины одиночества/токсичности. Сценарии матерей и бабушек.</td><td>Консультация / практикум</td></tr>
+<tr><td>Деньги</td><td>Финансовые блоки. Родовые установки. Потолок дохода. Обеты бедности.</td><td>Консультация / бизнес-наставничество</td></tr>
+<tr><td>Долги</td><td>Откуда берутся долги. Что за ними стоит. Родовые финансовые обязательства.</td><td>Консультация</td></tr>
+<tr><td>Светлый или тёмный</td><td>Дуальность энергии. Как работать со светом и тенью. Это не «добро и зло».</td><td>Канал / курс «Тени»</td></tr>
+<tr><td>Бизнесу</td><td>Ты как предприниматель. Экономика, бизнес. Предпринимательский опыт.</td><td>Предзапись на наставничество</td></tr>
+</tbody>
+</table>
+
+<h2><span class="numeral">04</span>Три закрепа</h2>
+<p>Три закрепа выстроены как воронка доверия: <strong>знакомство → боль + продукт → доказательство</strong>.</p>
+
+<div class="card featured">
+<h3 style="margin-top:10px;">Закреп 1 · Уникальность метода</h3>
+<p>Здесь нужно раскрыть уникальность метода через то, что ты работаешь с человеком как со <strong>сферой</strong>, а не как с плоскостью.</p>
+<p><strong>Обязательно указать:</strong></p>
+<ul>
+<li><strong>Экологичность</strong> для самого человека и его близких — это не про ведьминское, а про соединение того, что в нашем мире разрозненно</li>
+<li><strong>Метафора «одной плоскости»:</strong> любой специалист помогающей профессии работает с одной плоскостью — врач с телом, психолог с головой, энергопрактики обычно с энергией. А ты работаешь по четырём-пяти плоскостям сразу. Поэтому на итог это обработка комплексная и объёмная</li>
+<li><strong>Месседж:</strong> «Я вас просто привожу в порядок — чтобы вы не болели, чтобы вы реализовывались, чтобы вы жили свою потрясающую взрослую самостоятельную жизнь, не отрабатывая то, что у вас в роду»</li>
+</ul>
+</div>
+
+<div class="card featured">
+<h3 style="margin-top:10px;">Закреп 2 · Про род</h3>
+<p><strong>Заход:</strong> через опасность того, что будет, если не работать с родом — какие могут быть последствия. И вывод на практикум без указания даты.</p>
+<p><strong>Что раскрыть:</strong></p>
+<ul>
+<li>Род может дать как хорошее, так и плохое</li>
+<li>Может передать «дар», который на самом деле будет наказанием</li>
+<li>Может нести проклятие, деструктивы, которые разрушают жизнь — а ты будешь думать, почему мир с тобой несправедлив</li>
+<li>Род может влиять и на жизнь детей — негативно</li>
+<li>Если с родом работать экологично — можно взять хорошее, убрать плохое</li>
+</ul>
+<p><strong>Финал:</strong> «Скоро проведу практикум, где мы всё это экологично проработаем. Не потому что я маг, а потому что я энергопрактик — работаю по пяти сферам, экологично для людей и для себя».</p>
+</div>
+
+<div class="card">
+<h4>Альтернативные опоры для раскрытия</h4>
+<ul>
+<li><strong>Дар — не подарок:</strong> миф про целительницу-прабабушку, почему наследство опасно</li>
+<li><strong>Ваши проблемы — не ваши:</strong> разводитесь как мама, нет денег как папа, не можете родить как сестра бабушки</li>
+<li><strong>Тест-маркеры:</strong> проверьте себя — был ли в роду…</li>
+</ul>
+</div>
+
+<div class="card featured">
+<h3 style="margin-top:10px;">Закреп 3 · Кейсы / Результаты</h3>
+<h4>Почему именно этот третий</h4>
+<p>Первые два закрепа говорят: «вот кто я» и «вот почему вам это нужно». Третий должен показать — <strong>это реально работает</strong>. Кейсы = доверие = конверсия в консультации между запусками.</p>
+<div class="olga-says"><p>Клиентка пришла с диагнозом — онкология. Другая — с бесплодием после 7 лет попыток. Третий — предприниматель в минусе на 12 миллионов. Что было дальше — покажу.</p></div>
+<p><strong>Логика:</strong> нарезка реальных кейсов (анонимно или с разрешения), трансформации до/после, короткие истории. Финал: «Это не магия. Это работа. Записаться — в шапке».</p>
+</div>
+</div>
+<div class="tab-content" id="audience">
+<div class="section-label">Вкладка IV</div>
+<h1 class="tab-title">Целевая аудитория</h1>
+<p class="tab-intro">Два ядра аудитории, разбор проблем по каждой сфере жизни — в формулировках самих людей. Это основа для тем контента: каждый пост должен попадать в одну из этих проблем так, чтобы человек узнал себя в первые 3 секунды.</p>
+
+<h2>Общий портрет</h2>
+<p>Мужчины и женщины, преимущественно <strong>28–50 лет</strong> (основное ядро — 30–45). География — Россия и русскоговорящие в СНГ/эмиграции. Разные сферы деятельности, но сквозные характеристики объединяют всех.</p>
+
+<div class="grid-2">
+<div class="card"><h3 style="margin-top:0;">Они уже «в теме»</h3><p>Не новички, которые впервые слышат про энергопрактику. Читают, слушают, ходили к тарологам, психологам, регрессологам. Знают, что мир не исчерпывается материальным. <strong>Им не нужно доказывать, что энергия существует — им нужна глубина и результат.</strong></p></div>
+<div class="card"><h3 style="margin-top:0;">Ищут ответы на «неудобные» вопросы</h3><p>То, что не обсуждают с подругами, не спрашивают у психолога, не гуглят в открытую. Про род, про тени, про прошлые жизни. Про то, почему всё вроде хорошо — а внутри пусто.</p></div>
+<div class="card"><h3 style="margin-top:0;">Готовы брать ответственность</h3><p>Не те, кто приходит «поверните мне удачу». Те, кто понимает — работать придётся самим. Нужен проводник, который знает дорогу.</p></div>
+<div class="card"><h3 style="margin-top:0;">Ценят нестандартное</h3><p>Скучно от «просто психологии», «просто бизнес-коучинга». Нужна глубина, мистика, эзотерика — но без шарлатанства. Для них ты — сочетание магии и предпринимательского опыта, трезвости, взрослой позиции.</p></div>
+</div>
+
+<h2>Два типа внутри ЦА</h2>
+<div class="grid-2">
+<div class="card note"><h3 style="margin-top:0;color:var(--green);">Тип 1 · «Всё хорошо, но хочу лучше»</h3><p>Реализованные, с деньгами, с отношениями, с бизнесом. Не в кризисе — в росте. Им интересно познание, расширение, новые грани. <strong>Покупают для апгрейда, для выхода на следующий уровень.</strong></p></div>
+<div class="card warn"><h3 style="margin-top:0;color:var(--wine);">Тип 2 · «У меня проблемы, и обычное не помогает»</h3><p>Были у психологов, пили таблетки, ходили по врачам, пробовали разное. Не помогло или помогло частично. Готовы рассматривать энергетические, родовые причины. Часто — на грани, <strong>в точке «больше так не могу»</strong>.</p></div>
+</div>
+
+<h2>Проблемы по сферам жизни — словами самих людей</h2>
+
+<h3>Отношения</h3>
+<ul>
+<li>«Не могу встретить нормального мужчину, одни какие-то кривые»</li>
+<li>«Встречаюсь, всё хорошо, потом он уходит — и так по кругу»</li>
+<li>«Живём вместе 10 лет, а как чужие»</li>
+<li>«Муж изменяет, но уйти не могу»</li>
+<li>«Постоянно попадаются женатые»</li>
+<li>«Мне 38, а я одна, все подруги замужем»</li>
+<li>«Мужики рядом со мной становятся слабыми»</li>
+<li>«Постоянно влюбляюсь в недоступных»</li>
+<li>«Не могу забеременеть, врачи не находят причин»</li>
+<li>«Разведена, снова повторяю тот же сценарий»</li>
+<li>«Мама в таких же отношениях была, и я теперь так же»</li>
+<li>«С мужем секса нет уже год»</li>
+<li>«Я всё делаю для него, а он меня не ценит»</li>
+</ul>
+
+<h3>Деньги и реализация</h3>
+<ul>
+<li>«Деньги приходят и сразу уходят, ничего не остаётся»</li>
+<li>«Потолок по доходу — и всё, выше не могу»</li>
+<li>«Зарабатываю, но всё равно в долгах»</li>
+<li>«Кредиты, ипотека — задыхаюсь»</li>
+<li>«Не могу поднять цены, стыдно»</li>
+<li>«Работаю много, а денег мало»</li>
+<li>«Бизнес идёт, а я не чувствую удовольствия»</li>
+<li>«Бросаю одно, начинаю другое — и снова бросаю»</li>
+<li>«Не могу найти своё дело, вроде всё умею, но ничего не моё»</li>
+<li>«Ненавижу работу, но не могу уволиться — страшно»</li>
+<li>«У всех получается, а у меня — нет»</li>
+<li>«Вложилась в курсы — а результата ноль»</li>
+<li>«Всё время саботирую себя в последний момент»</li>
+<li>«Папа всю жизнь в долгах был, и я теперь тоже»</li>
+</ul>
+
+<h3>Здоровье</h3>
+<ul>
+<li>«Постоянно что-то болит, врачи ничего не находят»</li>
+<li>«Хроническая усталость, просыпаюсь разбитая»</li>
+<li>«Начались проблемы по-женски, а я ещё молодая»</li>
+<li>«Лишний вес, ничего не помогает»</li>
+<li>«Панические атаки, тревога, не могу справиться»</li>
+<li>«Бессонница уже полгода»</li>
+<li>«Онкология в роду, боюсь»</li>
+<li>«Депрессия, таблетки не помогают»</li>
+<li>«Тело как будто не моё»</li>
+</ul>
+
+<h3>Внутреннее состояние / смысл</h3>
+<ul>
+<li>«Всё есть, а внутри пусто»</li>
+<li>«Не понимаю, чего я хочу на самом деле»</li>
+<li>«Живу как будто не свою жизнь»</li>
+<li>«Потеряла себя, не чувствую ничего»</li>
+<li>«Страшно, но непонятно чего»</li>
+<li>«Всё делаю правильно, а счастья нет»</li>
+<li>«Мне сказали так жить — я так живу, но это не моё»</li>
+</ul>
+
+<h3>Род и семейные сценарии</h3>
+<ul>
+<li>«В семье повторяется одно и то же из поколения в поколение»</li>
+<li>«Мама была несчастна, и я повторяю её путь»</li>
+<li>«В роду все женщины одинокие после 40»</li>
+<li>«Бабушка говорила, что на роду проклятие»</li>
+<li>«У нас в семье никто не был богатым»</li>
+<li>«Все мужчины в роду пили / умирали рано»</li>
+<li>«Я похожа на тётку, которая всю жизнь мучилась»</li>
+</ul>
+
+<h3>Проблемы предпринимателей</h3>
+<ul>
+<li>«Кризис, не знаю что делать — закрываться или идти дальше»</li>
+<li>«Выручка падает, не понимаю почему»</li>
+<li>«Команда разваливается, люди уходят»</li>
+<li>«Устал от бизнеса, хочу всё бросить»</li>
+<li>«Не могу вырасти из самозанятости в нормальный бизнес»</li>
+<li>«Зарабатываю на бизнесе меньше, чем когда работал по найму»</li>
+<li>«Партнёр кинул, остался с долгами»</li>
+<li>«Налоги, законы меняются — не успеваю адаптироваться»</li>
+<li>«Все вокруг паникуют, я тоже теряю опору»</li>
+<li>«Не с кем обсудить — друзья не предприниматели»</li>
+<li>«Боюсь масштабироваться, застрял на одном уровне»</li>
+<li>«Сам всё тяну, делегировать не получается»</li>
+<li>«Продукт хороший, а продаж нет»</li>
+<li>«Выгорел, но остановиться не могу»</li>
+</ul>
+
+<h3>Проблемы мужчин</h3>
+<ul>
+<li>«Не чувствую себя мужиком, хоть и делаю всё, что должен»</li>
+<li>«Нет энергии, нет драйва, всё на автомате»</li>
+<li>«С женой — как с соседкой»</li>
+<li>«Не понимаю, зачем живу, для чего всё это»</li>
+<li>«Потерял себя в роли папы/мужа/добытчика»</li>
+<li>«Отец был слабый / пил / ушёл — не знаю, как быть мужиком»</li>
+<li>«Стыдно обратиться к психологу, это для баб»</li>
+<li>«Сексуально стало хуже, и физически, и желания нет»</li>
+<li>«Не могу принимать решения, всё время сомневаюсь»</li>
+<li>«Боюсь рисковать, жена давит, дети — не до себя»</li>
+<li>«Зарабатываю, а ощущения, что я ничто»</li>
+<li>«Агрессия копится, срываюсь на близких»</li>
+</ul>
+
+<h2>Ключевой инсайт</h2>
+<div class="card featured">
+<p style="font-size:18px;color:var(--ink-1);line-height:1.5;">Все эти проблемы — про разные грани одной темы: <strong>человек живёт не свою жизнь, по чужим сценариям</strong> — родовым, социальным, навязанным.</p>
+<p style="margin-top:14px;">Ты — это про <strong>возвращение к себе</strong> через род, через тени, через тело, через энергию. Любой контент должен работать на этот главный месседж.</p>
+</div>
+
+<h3>Что зацепит контент</h3>
+<ul>
+<li>Объясняет причины через призму энергии/рода/теней — они уже верят в это, им нужна структура</li>
+<li>Показывает конкретные механики — не «просто расслабься», а «вот как это работает»</li>
+<li>Содержит личные истории и кейсы — доверие через прожитое</li>
+<li>Даёт ощущение «ага, это про меня» — узнавание проблемы</li>
+<li>Не боится быть странным, мистическим — они за этим и пришли</li>
+<li>Сочетает магию и трезвость — ты предприниматель, не сектантка</li>
+</ul>
+</div>
+<div class="tab-content" id="content">
+<div class="section-label">Вкладка V</div>
+<h1 class="tab-title">Контент</h1>
+<p class="tab-intro">Список твоих идей, тезисы из всех присланных материалов и темы контента через проблемы ЦА. Все темы ведут в конкретные касания — подкаст, хайлайт, предзапись на интенсив (без называния дат в открытом контенте).</p>
+
+<h2>Идеи контента</h2>
+<ol class="idea-list">
+<li>В мире не существует ни одной потомственной ведьмы → выводим на Telegram-канал</li>
+<li>Дар из рода может быть опасен</li>
+<li>Как напали в детском саду. Личная история на широкую аудиторию — может зайти</li>
+<li>Дети ДЦП. Почему у них есть это заболевание?</li>
+<li>Если вам плохо сейчас — забирайте практику гармонизации состояния</li>
+<li>Спасли девочку от ненужной взрослости</li>
+<li>Спасли ребёнка от опасного заболевания — добавить аудио благодарности от мамы</li>
+<li>Как вы сливаете свою энергию?</li>
+<li>Концерты жрут вас</li>
+<li>Что помогает вам достигать целей? Экологично ли это? Какая цена у этого?</li>
+<li>Выйти из рода</li>
+<li>Выйти из эго</li>
+<li>Выйти из матрицы</li>
+<li>Откуда берётся онкология</li>
+<li>Про регресс, гипноз</li>
+<li>Почему так стало много болезней — голова не дружит с телом</li>
+<li>Психолог работает через свою призму, я работаю по пяти сферам</li>
+</ol>
+
+<h2>Тезисы для контента из материалов</h2>
+
+<h3>Про метод и уникальность</h3>
+<ul>
+<li>Человек — это сфера, а не плоскость. Что видит психолог, и что вижу я</li>
+<li>Четыре (пять) уровней работы: душа, дух, тело, сознание — почему со всеми сразу</li>
+<li>Разница между целителем и энерготерапевтом. Почему я не беру ваши болезни на себя</li>
+<li>Почему целители «откатываются» после сессий, а я — нет</li>
+<li>Как работают потоки. Что значит «работать из 4–5 центра»</li>
+<li>Целитель на 1 центре заберёт здоровьем. На 2 — женской силой. На 3 — станет тираном</li>
+<li>Почему я работаю с любовью к миру, а не через боль</li>
+<li>Интегральная терапия — что это и почему быстрее классики</li>
+<li>«Лебедь, рак и щука» внутри каждого из нас</li>
+<li>Голова не дружит с телом и душой — как я их соединяю</li>
+</ul>
+
+<h3>Про род</h3>
+<ul>
+<li>В мире не существует ни одной потомственной ведьмы</li>
+<li>Как бабушкина беременность мамой закладывает цикл внучке — генетика и род</li>
+<li>Почему из рода выгодно брать только лучшее, а не «всё, что дают»</li>
+<li>Дар из рода как проклятие. Почему «наследство» целительства опасно</li>
+<li>Как одни и те же сценарии повторяются в поколениях</li>
+<li>Мамины сны о тёте — и почему у клиентки начались проблемы</li>
+<li>Май и ноябрь — два окна работы с родом. Почему именно эти месяцы</li>
+<li>Что наследуют ваши дети от вашего рода — и как это остановить</li>
+<li>Страхи и фобии, которые не ваши</li>
+<li>Родовые проклятия — миф или реальность</li>
+</ul>
+
+<h3>Про тени и внутренние части</h3>
+<ul>
+<li>Внутри вас живёт несколько людей. Они воюют</li>
+<li>Одна часть хочет замуж, другая саботирует. Одна хочет денег, другая прячется</li>
+<li>Что такое теневой аспект — и почему его нельзя просто «прогнать»</li>
+<li>Как подружить субличности между собой</li>
+<li>Работа с первой женщиной, первым мужчиной. Что это и зачем</li>
+<li>Параллельные вселенные, воплощения, наставник души — как это работает в практике</li>
+</ul>
+
+<h3>Про стихии и солнцестояния</h3>
+<ul>
+<li>Март — воздух и волшебство. Время запускать</li>
+<li>Июнь — четыре стихии сразу. Самый мощный период года</li>
+<li>Сентябрь — перестройка. Что это значит</li>
+<li>Декабрь — запуск через воздух. Работа с кармой</li>
+<li>Почему в эти дни можно сделать рывок, который в другое время займёт годы</li>
+<li>Как запитаться энергией жизни — биоценоз</li>
+<li>Отстройка себя по клеточкам — что значит</li>
+</ul>
+
+<h3>Личные истории и проживание</h3>
+<ul>
+<li>История нападения в детском саду (2013 год)</li>
+<li>Как БМ оставил меня в квартире после нападения</li>
+<li>Год после нападения: как я не выходила из дома</li>
+<li>Что всё непроработанное выходит через тело. Лёжка после практикума</li>
+<li>Почему я 2 дня не могла ходить после работы с первой сефирой</li>
+<li>Плен чужих декораций — про клиентов, которые не узнают свою жизнь</li>
+</ul>
+
+<h3>Про эпоху и мир</h3>
+<ul>
+<li>Почему сейчас так много болезней, которых раньше не было</li>
+<li>Почему у всех «всё есть», а внутри пусто</li>
+<li>Живём чужие жизни — родителей, общества, системы</li>
+<li>Экономика и кризис. Почему кризис — это точка роста, а не тупик</li>
+<li>Предательство себя как главная болезнь нашего времени</li>
+</ul>
+
+<h3>Про детей и материнство</h3>
+<ul>
+<li>Почему у детей ДЦП, аутизм, СДВГ — что за этим стоит</li>
+<li>Дети, которые «доживают» чужие жизни</li>
+<li>Спасли ребёнка от опасного заболевания — кейс + аудио мамы</li>
+<li>Спасли девочку от ненужной взрослости — кейс</li>
+<li>Почему ваши дети болеют, даже когда вы всё делаете правильно</li>
+<li>Нерождённые дети в роду и их влияние</li>
+</ul>
+
+<h3>Про энергию повседневности</h3>
+<ul>
+<li>Как вы сливаете свою энергию каждый день</li>
+<li>Почему концерты, толпы, метро — жрут вас</li>
+<li>Почему после общения с определёнными людьми вы выключаетесь</li>
+<li>Чистка себя. Чистка пространства. Чистка семьи</li>
+<li>Закрытие пупка — как и зачем</li>
+</ul>
+
+<h3>Реализация</h3>
+<ul>
+<li>Что помогает достигать целей — и какая у этого цена</li>
+<li>Экологичные и неэкологичные способы достичь успеха</li>
+<li>Выйти из рода, выйти из эго, выйти из матрицы</li>
+<li>Почему таланты спят — и кто их «закрыл»</li>
+<li>Почему я саботирую себя на пороге успеха</li>
+</ul>
+
+<h3>Здоровье</h3>
+<ul>
+<li>Откуда берётся онкология на самом деле</li>
+<li>Психосоматика — это не «всё от нервов». Это глубже</li>
+<li>Почему одни и те же болезни в роду — это не генетика</li>
+<li>Болезни, которые не поддаются медицине — куда идти</li>
+</ul>
+
+<h3>Регресс и гипноз</h3>
+<ul>
+<li>Что такое регрессивный гипноз</li>
+<li>Прошлые жизни — правда или метафора. И почему это неважно для результата</li>
+<li>Что нельзя трогать в регрессе — и почему</li>
+</ul>
+
+<h3>Для бизнеса</h3>
+<ul>
+<li>Кризис — это возможность, если не ложиться</li>
+<li>Почему бизнес разваливается, когда вы выгорели</li>
+<li>Групповое наставничество как комьюнити взрослых</li>
+<li>Экономика как живой организм — как в нём выжить</li>
+</ul>
+<h2>Темы контента через проблемы ЦА</h2>
+<p><strong>Формат:</strong> проблема словами человека → тема контента → куда ведём.</p>
+
+<h3>Отношения</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Мне постоянно изменяют»</td><td>Почему вам изменяют — и при чём тут ваш род</td><td>Подкаст ТГ → хайлайт «Род»</td></tr>
+<tr><td>«Не могу встретить нормального мужчину»</td><td>В роду была женщина, которую предали — теперь вы одна</td><td>Хайлайт «Род» → предзапись</td></tr>
+<tr><td>«Все мои мужчины — копия отца»</td><td>Почему вы выбираете одного и того же — как остановить</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Развожусь второй раз, как мама»</td><td>Сценарии разводов в роду. Как разорвать цепь</td><td>Хайлайт «Род»</td></tr>
+<tr><td>«Попадаются только женатые»</td><td>Почему вы становитесь «второй». Родовая причина</td><td>Подкаст ТГ</td></tr>
+<tr><td>«С мужем — как соседи»</td><td>Почему в отношениях исчезает энергия</td><td>Хайлайт «Отношения»</td></tr>
+<tr><td>«Токсичные отношения — не могу уйти»</td><td>Что держит вас в отношениях, которые разрушают</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Я всё делаю, а он не ценит»</td><td>Родовой сценарий «жертвенной женщины»</td><td>Хайлайт «Род» → интенсив</td></tr>
+</tbody>
+</table>
+
+<h3>Деньги и долги</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Деньги приходят и сразу уходят»</td><td>Денежная дыра рода — откуда берётся</td><td>Хайлайт «Деньги»</td></tr>
+<tr><td>«Есть потолок, выше не могу»</td><td>Что блокирует рост доходов — взгляд через род</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Постоянно в долгах, хоть зарабатываю»</td><td>Долги, которые не ваши. Родовые финансовые обязательства</td><td>Хайлайт «Долги» → интенсив</td></tr>
+<tr><td>«Стыдно брать деньги за работу»</td><td>Обеты бедности в роду. Как их снять</td><td>Хайлайт «Деньги»</td></tr>
+<tr><td>«Вкладываю в бизнес — прогорает»</td><td>Почему род не пускает к большим деньгам</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Наследство принесло только проблемы»</td><td>Деньги с «привязкой» — когда нельзя просто взять</td><td>Хайлайт «Деньги»</td></tr>
+</tbody>
+</table>
+
+<h3>Реализация</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Не могу найти своё дело»</td><td>Почему ваше предназначение спит — кто его закрыл</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Начинаю — бросаю, начинаю — бросаю»</td><td>Родовой саботаж успеха. Откуда он</td><td>Хайлайт «Реализация»</td></tr>
+<tr><td>«Боюсь быть заметной»</td><td>В роду были убиты за талант. Почему вам страшно</td><td>Хайлайт «Род» → интенсив</td></tr>
+<tr><td>«Папа хотел — я стала, теперь ненавижу»</td><td>Жизнь по чужому сценарию. Выйти из рода, эго, матрицы</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Все растут, а я топчусь»</td><td>Энергетический потолок — что это и как снять</td><td>Хайлайт «Реализация»</td></tr>
+<tr><td>«Саботирую себя на пороге успеха»</td><td>Внутренние субличности, которые против вас</td><td>Хайлайт «Тень»</td></tr>
+</tbody>
+</table>
+
+<h3>Здоровье</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Онкология в роду — боюсь своей очереди»</td><td>Откуда берётся онкология на самом деле</td><td>Подкаст ТГ → хайлайт «Здоровье»</td></tr>
+<tr><td>«Проблемы по-женски, а я молодая»</td><td>Женские болезни — что в роду не доработано</td><td>Хайлайт «Род» → интенсив</td></tr>
+<tr><td>«Хроническая усталость, врачи не находят»</td><td>Почему голова не дружит с телом</td><td>Хайлайт «Здоровье»</td></tr>
+<tr><td>«Бессонница, тревога, панические атаки»</td><td>Практика гармонизации состояния (забирайте)</td><td>Хайлайт «Здоровье»</td></tr>
+<tr><td>«Болит как у мамы/бабушки»</td><td>Фамильные болезни — это не генетика. Это программа</td><td>Хайлайт «Род»</td></tr>
+<tr><td>«Лишний вес, ничего не помогает»</td><td>Что тело прячет, когда не отпускает вес</td><td>Подкаст ТГ</td></tr>
+<tr><td>«У ребёнка ДЦП / аутизм»</td><td>Почему у детей появляются эти заболевания — родовой взгляд</td><td>Хайлайт «Род» → консультация</td></tr>
+<tr><td>«Всё непонятно болит, врачи руками разводят»</td><td>Что непроработанное выходит через тело</td><td>Подкаст ТГ</td></tr>
+</tbody>
+</table>
+
+<h3>Дети и род</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Не могу забеременеть»</td><td>Нерождённые дети в роду — кто не даёт родиться вашему</td><td>Хайлайт «Род» → интенсив</td></tr>
+<tr><td>«Беременность срывается»</td><td>Что в роду блокирует продолжение</td><td>Хайлайт «Род»</td></tr>
+<tr><td>«Дочь повторяет меня»</td><td>Что вы передаёте дочери помимо воспитания</td><td>Хайлайт «Род» → интенсив</td></tr>
+<tr><td>«Ребёнок часто болеет»</td><td>Дети несут то, что не проработали родители</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Мой сын как его отец — они не общаются»</td><td>Как сценарии передаются через кровь, а не общение</td><td>Хайлайт «Род»</td></tr>
+<tr><td>«Боюсь рожать — вдруг повторю маму»</td><td>Как не передать дочери то, что получили от мамы</td><td>Хайлайт «Род» → интенсив</td></tr>
+</tbody>
+</table>
+
+<h3>Внутреннее состояние</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Всё есть, а внутри пустота»</td><td>Плен чужих декораций — почему жизнь не ваша</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Не понимаю, чего хочу»</td><td>Внутренние субличности и их война</td><td>Хайлайт «Тень»</td></tr>
+<tr><td>«Ничего не радует, живу как во сне»</td><td>Как вы потеряли себя — и как возвращаться</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Страшно, а непонятно чего»</td><td>Страхи не ваши. Они приехали из рода</td><td>Хайлайт «Род» → интенсив</td></tr>
+<tr><td>«Тянет куда-то, непонятно куда»</td><td>Душа требует своего. Что это значит</td><td>Хайлайт «Тень»</td></tr>
+</tbody>
+</table>
+
+<h3>Энергетика в повседневности</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«После общения с людьми выключаюсь»</td><td>Как вы сливаете свою энергию. Топ способов</td><td>Подкаст ТГ</td></tr>
+<tr><td>«После концертов/метро — без сил»</td><td>Толпа жрёт вас. Как защищаться</td><td>Хайлайт «Ведьма? Маг? Энергопрактик?»</td></tr>
+<tr><td>«Чувствую, что в квартире что-то не так»</td><td>Чистка пространства. Зачем и как</td><td>Подкаст ТГ</td></tr>
+<tr><td>«Мне плохо прямо сейчас»</td><td>Практика гармонизации состояния</td><td>Хайлайт «Здоровье»</td></tr>
+</tbody>
+</table>
+
+<h3>Для предпринимателей</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Кризис — не знаю что делать»</td><td>Почему кризис — точка роста, а не тупик</td><td>Хайлайт «Бизнесу»</td></tr>
+<tr><td>«Выгорел, остановиться не могу»</td><td>Выгорание предпринимателя как родовой сценарий</td><td>Хайлайт «Бизнесу»</td></tr>
+<tr><td>«Партнёр кинул, остался с долгами»</td><td>Предательство в бизнесе — что в роду</td><td>Хайлайт «Бизнесу»</td></tr>
+<tr><td>«Не могу масштабироваться»</td><td>Энергетический потолок в бизнесе</td><td>Хайлайт «Бизнесу»</td></tr>
+<tr><td>«Команда разваливается»</td><td>Как ваше состояние влияет на людей вокруг</td><td>Хайлайт «Бизнесу»</td></tr>
+<tr><td>«Не с кем обсудить»</td><td>Комьюнити взрослых предпринимателей</td><td>Хайлайт «Бизнесу»</td></tr>
+</tbody>
+</table>
+
+<h3>Для мужчин</h3>
+<table class="problem-table">
+<thead><tr><th>Проблема</th><th>Тема контента</th><th>Куда ведёт</th></tr></thead>
+<tbody>
+<tr><td>«Не чувствую себя мужиком»</td><td>Мужская сила и род. Что передают мужчины</td><td>Мужской продукт</td></tr>
+<tr><td>«Отец был слабый/пил»</td><td>Как вернуть мужскую линию рода</td><td>Мужской продукт</td></tr>
+<tr><td>«Стыдно идти к психологу»</td><td>Почему мужику нужна работа с телом и энергией</td><td>Мужской продукт</td></tr>
+<tr><td>«Секса нет и не хочется»</td><td>Энергетические причины мужской слабости</td><td>Мужской продукт</td></tr>
+<tr><td>«Сам всё тяну, нет опоры»</td><td>Одинокий мужчина в роду. Как вернуть силу</td><td>Мужской продукт</td></tr>
+<tr><td>«Агрессия копится, срываюсь»</td><td>Что на самом деле за мужской агрессией</td><td>Мужской продукт</td></tr>
+</tbody>
+</table>
+
+<h2>Правила контента</h2>
+<div class="card featured">
+<ul>
+<li><strong>Каждый пост/рилс/подкаст ведёт куда-то</strong> — на хайлайт, подкаст в ТГ, предзапись, консультацию</li>
+<li><strong>Даты запусков не называем в открытых публикациях</strong> — только в хайлайтах «Род»/«Тень» и в боте/ТГ-канале</li>
+<li><strong>Контент через проблему, а не через решение</strong> — сначала узнавание, потом причина, потом что делать</li>
+<li><strong>Триггеры, которые работают:</strong> дети, здоровье, одиночество, деньги, страх повторения</li>
+<li><strong>Разоблачение мифов</strong> — вирусный формат (потомственные ведьмы, «дар», «порча», целители)</li>
+<li><strong>Личные истории</strong> — вплетаем в экспертный контент, не отдельно</li>
+<li><strong>Отстройка от рынка эзотериков</strong> — ты НЕ ведьма, НЕ маг, НЕ целитель. Это твоя позиция и твоя сила</li>
+<li><strong>Связка эзотерика + предпринимательство</strong> — уникальное УТП, использовать в каждом 3–4 посте</li>
+</ul>
+</div>
+</div>
+<div class="tab-content" id="positioning">
+<div class="section-label">Вкладка VI</div>
+<h1 class="tab-title">Позиционирование</h1>
+<p class="tab-intro">Ядро твоего бренда. Это то, что отличает тебя от всего рынка — и эзотериков, и психологов, и бизнес-коучей. Из этого вырастает каждая шапка, каждый закреп, каждый пост.</p>
+
+<h2>Ядро уникальности</h2>
+
+<div class="olga-says"><p>Я работаю с душой, я работаю с духом через православный эгрегор, я работаю с телом, я работаю с сознанием, с головой. Для меня человек — это не плоскость, как для психолога. Для меня человек и его проблема — это 4-5D реальность. Это сфера.</p></div>
+
+<h3>Работа на 4 уровнях одновременно</h3>
+<div class="grid-2">
+<div class="card"><h4>Душа</h4><p>Первопричина любой проблемы. Глубинный слой, куда ты идёшь, когда симптомы уже ясны.</p></div>
+<div class="card"><h4>Дух — через православный эгрегор</h4><p>Работа с эгрегорами, Архангелами, наставниками души. Духовная архитектура человека.</p></div>
+<div class="card"><h4>Тело</h4><p>Телесно-ориентированный подход. Всё, что не проработано — выходит через тело.</p></div>
+<div class="card"><h4>Сознание / голова</h4><p>Психологическая диагностика. С чего начинается работа — чтобы понять проблему на поверхности.</p></div>
+</div>
+
+<h2>Главная метафора</h2>
+
+<div class="card featured">
+<h3 style="margin-top:10px;font-size:24px;">Психолог видит в вас плоскость. Я вижу сферу.</h3>
+<p style="margin-top:14px;">Этот образ нужно использовать везде. Он визуальный, запоминающийся, легко пересказывается. Он мгновенно отличает тебя от психолога и от эзотерика одновременно.</p>
+</div>
+
+<h2>Центральный месседж</h2>
+
+<div class="olga-says"><p>Сейчас у нас проблема: голова не дружит с телом и душой. Подавляются эмоции трезвой башкой. Моя задача — соединить все эти части, подружить между собой, чтобы они перестали идти в разные стороны и рвать человека на части.</p></div>
+
+<p>Эта метафора — <strong>«лебедь, рак и щука» внутри одного человека</strong> — сильная, народная, узнаваемая. Её нужно использовать в контенте как один из ключевых образов.</p>
+
+<h2>Принципиальная отстройка: «Я не целитель. Я энерготерапевт»</h2>
+
+<p>Это одна из самых важных твоих позиций. На ней строится почти вся отстройка от рынка эзотерики.</p>
+
+<div class="grid-2">
+<div class="card warn">
+<h4>Целитель — что делает</h4>
+<ul>
+<li>Работает своей энергией</li>
+<li>Искажает через свою призму</li>
+<li>Забирает болячки через себя</li>
+<li>После сессий «откатывается», лежит, восстанавливается неделями</li>
+<li>На 1 центре заберёт здоровьем</li>
+<li>На 2 центре заберёт женской силой и отношениями</li>
+<li>На 3 центре станет как Сталин</li>
+</ul>
+</div>
+<div class="card note">
+<h4>Энерготерапевт — что делаешь ты</h4>
+<ul>
+<li>Выходит из тела, работает потоками</li>
+<li>Работает всегда с 4–5 центра</li>
+<li>Работает из первоистока, чисто</li>
+<li>Не навязывает свою призму, не сливает себя и клиента</li>
+<li>Работает экологично по отношению к себе и другому</li>
+<li>Работает не через боль, а через любовь — к миру, к людям</li>
+<li>Не откатывается после сессий</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0;">Я люблю то, что делаю. Я люблю мир, я люблю людей.</h3>
+</div>
+
+<h2>Экономика результата</h2>
+
+<p>За счёт работы сразу на всех уровнях — <strong>меньше терапии, быстрее результат</strong>. Это важный коммерческий аргумент, особенно для предпринимателей и рациональной аудитории.</p>
+
+<div class="card note">
+<p>Ты заходишь через психологию (поверхностно, диагностика) → через душу в первопричину → через тело убираешь корень. <strong>Зришь в корень, а не работаешь с симптомом.</strong></p>
+</div>
+
+<h2>Отстройка от рынка</h2>
+
+<div class="grid-3">
+<div class="card"><h4>Не эзотерик</h4><p>Не ведьма, не маг, не гадалка. Никаких приворотов, заговоров, «потомственных даров». Ты — трезвая, системная, взрослая.</p></div>
+<div class="card"><h4>Не психолог</h4><p>Психолог работает через свою призму и с головой. Ты работаешь чисто, с душой, духом, телом, сознанием одновременно.</p></div>
+<div class="card"><h4>Не бизнес-коуч</h4><p>Ты — предприниматель с сетью массажных салонов. Твоё бизнес-наставничество — это не теория, это прожитый опыт.</p></div>
+</div>
+
+<h2>Ключевой инсайт для бренда</h2>
+
+<div class="card featured">
+<p style="font-size:19px;color:var(--ink-1);line-height:1.5;">Ты работаешь <strong>в промежутке между двумя мирами</strong> — рациональным и мистическим. Ты предприниматель и энерготерапевт одновременно. Это твоё главное отличие от 99% рынка, где люди выбирают одну из сторон.</p>
+<p style="margin-top:14px;">Именно эта двойственность делает её привлекательной для разных сегментов — от эзотериков до предпринимателей и мужчин, которые никогда не пошли бы к «обычной ведьме», но пойдут к <strong>предпринимателю-энерготерапевту</strong>.</p>
+</div>
+
+<h2>Формулировки для использования</h2>
+<div class="card">
+<ul>
+<li>«Работаю с человеком как со сферой, а не как с плоскостью»</li>
+<li>«Соединяю голову, тело и душу, чтобы они перестали рвать вас на части»</li>
+<li>«Энерготерапевт, не целитель — работаю чисто, не через свою призму»</li>
+<li>«Захожу в корень, а не лечу симптомы»</li>
+<li>«Работаю там, где медицина и психология разводят руками»</li>
+<li>«Экологично для тебя и твоей семьи»</li>
+<li>«В мире не существует ни одной потомственной ведьмы»</li>
+<li>«Между мирами — рациональным и мистическим»</li>
+</ul>
+</div>
+
+<div class="divider">· · ·</div>
+
+<div style="text-align:center;padding:32px 0;color:var(--ink-4);font-size:14px;">Дашборд создан как живой документ. Обновляется по мере появления новой информации.</div>
+</div>
+
+<script>
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(target).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
